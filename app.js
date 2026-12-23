@@ -25,7 +25,7 @@
   function api(path, options) {
     options = options || {};
     options.headers = options.headers || {};
-    options.headers["bypass-tunnel-reminder"] = "true";
+    options.headers["bypass-tunnel-reminder"] = "1";
     if (sessionId) options.headers["X-Session"] = sessionId;
     // Tell Chrome this request targets the loopback companion so the
     // local-network-access check can prompt/allow instead of hanging.
