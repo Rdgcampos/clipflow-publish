@@ -1,1 +1,25 @@
-ClipFlow Publish callback
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipFlow Publish — returning from TikTok</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<a class="brand" href="index.html" style="color:#0b1220"><img src="icon.svg" alt="ClipFlow Publish app icon">ClipFlow Publish</a>
+<h1 class="page">Returning from TikTok…</h1>
+<p class="lead">ClipFlow Publish is taking you back to your workspace to finish connecting your account.</p>
+<p><a class="btn" id="continue" href="app.html">Continue to ClipFlow Publish</a></p>
+</main>
+<script>
+(function () {
+  var target = "app.html" + window.location.search;
+  document.getElementById("continue").href = target;
+  setTimeout(function () { window.location.replace(target); }, 600);
+})();
+</script>
+</body>
+</html>
