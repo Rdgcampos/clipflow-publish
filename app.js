@@ -26,17 +26,34 @@
     options = options || {};
     options.headers = options.headers || {};
     if (sessionId) options.headers["X-Session"] = sessionId;
+    // Tell Chrome this request targets the loopback companion so the
+    // local-network-access check can prompt/allow instead of hanging.
+    if (/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(BACKEND)) {
+      options.targetAddressSpace = "loopback";
+    }
+    var timeoutMs = options.timeoutMs || 10000;
+    delete options.timeoutMs;
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = null;
+    if (controller) {
+      options.signal = controller.signal;
+      timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    }
     return fetch(BACKEND + path, options).then(function (resp) {
+      if (timer) clearTimeout(timer);
       return resp.json().catch(function () { return {}; }).then(function (data) {
         if (!resp.ok) throw new Error(data.error || ("Local companion error (" + resp.status + ")"));
         return data;
       });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
     });
   }
   function companionDown() {
     statusBox.className = "notice error";
     statusBox.innerHTML = "The ClipFlow Publish companion on your computer is not responding. " +
-      "Start it on the computer where your finished videos live, then reload this page. " +
+      "Start it on the computer where your finished videos live, allow local network access if your browser asks, then reload this page. " +
       "Your credentials stay on that computer.";
   }
 
@@ -149,7 +166,7 @@
     showStatus(mode === "direct"
       ? "Uploading and publishing to TikTok… keep this page open."
       : "Uploading to your TikTok drafts… keep this page open.");
-    api("/api/post?" + qs.toString(), { method: "POST", body: file })
+    api("/api/post?" + qs.toString(), { method: "POST", body: file, timeoutMs: 240000 })
       .then(function (data) {
         var done = data.status === "PUBLISH_COMPLETE" || data.status === "SEND_TO_USER_INBOX";
         showStatus(
