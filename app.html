@@ -1,89 +1,64 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open ClipFlow Publish — review and publish</title>
-<meta name="description" content="ClipFlow Publish workspace: connect your TikTok account, review a finished video, then publish it or send it to your TikTok drafts after explicit confirmation.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css">
-</head>
+<meta name="description" content="ClipFlow Publish workspace: connect your TikTok account, review a finished video, choose privacy and interaction settings, then publish or send it to drafts after explicit confirmation.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="top"><div class="nav">
-<a class="brand" href="index.html"><img src="icon.svg" alt="ClipFlow Publish app icon">ClipFlow Publish</a>
-<nav><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-</div></header>
-
+<header class="top"><div class="nav"><a class="brand" href="index.html"><img src="icon.svg" alt="ClipFlow Publish app icon">ClipFlow Publish</a>
+<nav><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
 <main class="workspace">
-<p class="pill">ClipFlow Publish workspace</p>
-<h1 class="page">Review. Confirm. Publish.</h1>
-<p class="lead">Connect the TikTok account you own, preview the finished video, check the caption and privacy level, and only then publish it — or send it to your TikTok drafts to finish in the TikTok app.</p>
+<p class="pill">ClipFlow Publish workspace</p><h1 class="page">Review. Confirm. Publish.</h1>
+<p class="lead">Connect the TikTok account you own, preview the finished video, edit the caption, manually choose who can watch it and which interactions to allow, and only then publish — or send it to your TikTok drafts.</p>
 <p class="small">ClipFlow Publish runs with a small companion on your own computer: your TikTok app credentials stay on your computer and ClipFlow Publish never asks for your TikTok password.</p>
 <div id="companion-status" class="notice" role="status">Checking the local companion…</div>
 
-<section class="card step-card" id="step-connect">
-<h2><span class="number">1</span> Connect with TikTok</h2>
+<section class="card step-card"><h2><span class="number">1</span> Connect with TikTok</h2>
 <p>Login Kit identifies your account so ClipFlow Publish can show who will receive the post. The permissions requested are:</p>
-<ul class="scopes">
-<li><code>user.info.basic</code> — show your avatar and display name here.</li>
+<ul class="scopes"><li><code>user.info.basic</code> — show your avatar and display name here.</li>
 <li><code>video.publish</code> — Direct Post the video you approve, with the caption and privacy you chose.</li>
-<li><code>video.upload</code> — send the video to your TikTok drafts (inbox) instead of posting it.</li>
-</ul>
+<li><code>video.upload</code> — send the video to your TikTok drafts (inbox) instead of posting it.</li></ul>
 <button class="btn" id="connect-btn" type="button">Connect with TikTok</button>
-<div id="account-card" class="account" hidden>
-<img id="account-avatar" alt="Connected TikTok account avatar">
-<div>
-<strong id="account-name"></strong>
-<div class="small" id="account-username"></div>
-<div class="small">Connected account — this is who receives the post.</div>
-</div>
-</div>
+<div id="account-card" class="account" hidden><img id="account-avatar" alt="Connected TikTok account avatar"><div>
+<strong id="account-name"></strong><div class="small" id="account-username"></div>
+<div class="small">Connected account — this is who receives the post.</div></div></div></section>
+
+<section class="card step-card"><h2><span class="number">2</span> Choose and review the finished video</h2>
+<label class="field">Finished video file<input type="file" id="video-file" accept="video/mp4,video/quicktime,video/webm"></label>
+<video id="video-preview" controls playsinline hidden></video><p class="small" id="video-meta"></p>
+<label class="field">Caption<textarea id="caption" rows="3" maxlength="2200" placeholder="Write the caption exactly as it should appear on TikTok"></textarea></label>
+<label class="field">Who can watch this video? (options come from your TikTok account)
+<select id="privacy" required><option value="" selected disabled>Select who can watch</option></select></label>
+<p class="small" id="privacy-note">You must manually select a privacy level. ClipFlow Publish does not preselect one.</p>
+<fieldset class="toggles"><legend>Allow interactions</legend>
+<label><input type="checkbox" id="allow-comment"> Allow comments</label>
+<label><input type="checkbox" id="allow-duet"> Allow duet</label>
+<label><input type="checkbox" id="allow-stitch"> Allow stitch</label>
+<p class="small">All interactions are off unless you turn them on.</p></fieldset>
+
+<fieldset class="toggles"><legend>Commercial content disclosure</legend>
+<label><input type="checkbox" id="commercial-toggle"> This video promotes a brand, product or service</label>
+<div id="commercial-options" hidden>
+<label><input type="checkbox" id="brand-organic"> Your brand</label>
+<p class="small" id="brand-organic-note" hidden>Your photo/video will be labeled as 'Promotional content'.</p>
+<label><input type="checkbox" id="brand-content"> Branded content</label>
+<p class="small" id="brand-content-note" hidden>Your photo/video will be labeled as 'Paid partnership'.</p>
+<p class="small" id="commercial-error">You need to indicate if your content promotes yourself, a third party, or both.</p>
+</div></fieldset>
 </section>
 
-<section class="card step-card" id="step-video">
-<h2><span class="number">2</span> Choose the finished video</h2>
-<label class="field">Finished video file
-<input type="file" id="video-file" accept="video/mp4,video/quicktime,video/webm">
-</label>
-<video id="video-preview" controls playsinline hidden></video>
-<p class="small" id="video-meta"></p>
-<label class="field">Caption
-<textarea id="caption" rows="3" maxlength="2200" placeholder="Write the caption exactly as it should appear on TikTok"></textarea>
-</label>
-<label class="field">Privacy level (options come from your TikTok account)
-<select id="privacy"><option value="SELF_ONLY">SELF_ONLY — only me</option></select>
-</label>
-<div class="toggles">
-<label><input type="checkbox" id="disable-comment"> Disable comments</label>
-<label><input type="checkbox" id="disable-duet"> Disable duet</label>
-<label><input type="checkbox" id="disable-stitch"> Disable stitch</label>
-</div>
-</section>
-
-<section class="card step-card" id="step-send">
-<h2><span class="number">3</span> Confirm and send</h2>
-<p>Nothing is sent until you confirm. Choose how this video should reach TikTok:</p>
-<div class="buttons">
-<button class="btn" id="publish-btn" type="button" disabled>Publish now</button>
-<button class="btn secondary outline" id="draft-btn" type="button" disabled>Send to TikTok drafts</button>
-</div>
-<p class="small"><strong>Publish now</strong> uses Direct Post (<code>video.publish</code>) with the caption and privacy above. <strong>Send to TikTok drafts</strong> uses <code>video.upload</code>: the video lands in your TikTok inbox/drafts and you finish and post it in the TikTok app.</p>
-<div id="status-panel" class="status" role="status" aria-live="polite" hidden></div>
-</section>
+<section class="card step-card"><h2><span class="number">3</span> Confirm and send</h2>
+<p>Nothing is sent until you review the exact caption and settings and give express consent in the confirmation dialog.</p>
+<p class="small">After sending, TikTok may take a few minutes to process the video before it becomes visible.</p>
+<p class="small" id="music-declaration">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
+<div class="buttons"><button class="btn" id="publish-btn" type="button" disabled>Publish now</button>
+<button class="btn secondary outline" id="draft-btn" type="button" disabled>Send to TikTok drafts</button></div>
+<p class="small"><strong>Publish now</strong> uses Direct Post (<code>video.publish</code>). <strong>Send to TikTok drafts</strong> uses <code>video.upload</code>: the video lands in your TikTok inbox/drafts and you finish and post it in the TikTok app.</p>
+<div id="status-panel" class="status" role="status" aria-live="polite" hidden></div></section>
 </main>
 
-<div id="confirm-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-<div class="modal-box">
-<h2 id="confirm-title">Confirm before sending</h2>
-<p id="confirm-text"></p>
-<div class="buttons">
-<button class="btn" id="confirm-yes" type="button">Yes, send it</button>
-<button class="btn secondary outline" id="confirm-no" type="button">Cancel</button>
-</div>
-</div>
-</div>
-
+<div id="confirm-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="modal-box">
+<h2 id="confirm-title">Confirm before sending</h2><div id="confirm-text"></div>
+<div class="buttons"><button class="btn" id="confirm-yes" type="button">Yes, send it</button>
+<button class="btn secondary outline" id="confirm-no" type="button">Cancel</button></div></div></div>
 <footer><div class="inner"><a class="brand" href="index.html"><img src="icon.svg" alt="ClipFlow Publish app icon">ClipFlow Publish</a><span>Creator-controlled short-video publishing.</span><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><span>© 2026 ClipFlow Publish</span></div></footer>
-<script src="app.js"></script>
-</body>
-</html>
+<script src="app.js"></script></body></html>
