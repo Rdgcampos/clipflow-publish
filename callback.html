@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:8790 http://localhost:8790; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClipFlow Publish — returning from TikTok</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -17,7 +17,7 @@
 </main>
 <script>
 (function () {
-  var backend = sessionStorage.getItem("clipflow-backend") || "http://127.0.0.1:8790";
+  var backend = "http://127.0.0.1:8790"; // fixed loopback, never from storage/URL
   var target = backend + "/callback" + window.location.search;
   document.getElementById("continue").href = target;
   document.getElementById("fallback").href = "app.html" + window.location.search;

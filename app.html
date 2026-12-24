@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:8790 http://localhost:8790; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open ClipFlow Publish — review and publish</title>
 <meta name="description" content="ClipFlow Publish workspace: connect your TikTok account, review a finished video, choose privacy and interaction settings, then publish or send it to drafts after explicit confirmation.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
@@ -20,7 +20,7 @@
 <button class="btn" id="connect-btn" type="button">Connect with TikTok</button>
 <div id="account-card" class="account" hidden><img id="account-avatar" alt="Connected TikTok account avatar"><div>
 <strong id="account-name"></strong><div class="small" id="account-username"></div>
-<div class="small">Connected account — this is who receives the post.</div></div></div></section>
+<div class="small">Connected account — this is who receives the post.</div></div><button class="btn secondary outline" id="disconnect-btn" type="button">Disconnect</button></div></section>
 
 <section class="card step-card"><h2><span class="number">2</span> Choose and review the finished video</h2>
 <label class="field">Finished video file<input type="file" id="video-file" accept="video/mp4,video/quicktime,video/webm"></label>

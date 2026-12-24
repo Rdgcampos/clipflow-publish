@@ -1,10 +1,14 @@
 "use strict";
 (function () {
   var params = new URLSearchParams(window.location.search);
-  if (params.get("backend")) sessionStorage.setItem("clipflow-backend", params.get("backend"));
-  var BACKEND = sessionStorage.getItem("clipflow-backend") || "http://127.0.0.1:8790";
+  // Fixed loopback companion only: a ?backend= parameter must never be able
+  // to redirect OAuth codes or session traffic to an attacker server.
+  sessionStorage.removeItem("clipflow-backend");
+  var BACKEND = "http://127.0.0.1:8790";
   var hashSession = new URLSearchParams(window.location.hash.slice(1)).get("session");
-  if (hashSession) {
+  // Session handoff in the fragment is only accepted on the loopback
+  // companion origin itself, never on the public site (session fixation).
+  if (hashSession && /^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) {
     sessionStorage.setItem("clipflow-session", hashSession);
     history.replaceState(null, "", window.location.pathname + window.location.search);
   }
@@ -73,7 +77,7 @@
 
   function showProfile(p) {
     profile = p; $("account-card").hidden = false;
-    if (p.avatar_url) $("account-avatar").src = p.avatar_url;
+    if (p.avatar_url && /^https:\/\//.test(p.avatar_url)) $("account-avatar").src = p.avatar_url;
     $("account-name").textContent = p.display_name || "TikTok account";
     $("account-username").textContent = p.username ? "@" + p.username : "";
     var select = $("privacy");
@@ -101,7 +105,7 @@
   if (code) {
     showStatus("Finishing TikTok login…");
     api("/api/exchange", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({code:code})}).then(function (data) {
+      body:JSON.stringify({code:code, state:params.get("state") || ""})}).then(function (data) {
       sessionId = data.session_id; sessionStorage.setItem("clipflow-session", sessionId);
       history.replaceState(null, "", window.location.pathname); showProfile(data.profile);
       showStatus("Connected as <strong>" + esc(data.profile.display_name || "your TikTok account") +
@@ -121,6 +125,16 @@
       // Access) before it reaches the companion. A top-level navigation
       // to the companion redirect endpoint still works.
       window.location.href = "http://127.0.0.1:8790/api/auth-redirect";
+    });
+  });
+  $("disconnect-btn").addEventListener("click", function () {
+    api("/api/disconnect", {method:"POST"}).catch(function () {}).then(function () {
+      sessionId = ""; profile = null;
+      sessionStorage.removeItem("clipflow-session");
+      $("account-card").hidden = true;
+      $("connect-btn").textContent = "Connect with TikTok";
+      showStatus("Disconnected. The local session was removed from this computer.");
+      refreshButtons();
     });
   });
   $("video-file").addEventListener("change", function () {
