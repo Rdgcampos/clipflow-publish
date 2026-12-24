@@ -3,6 +3,11 @@
   var params = new URLSearchParams(window.location.search);
   if (params.get("backend")) sessionStorage.setItem("clipflow-backend", params.get("backend"));
   var BACKEND = sessionStorage.getItem("clipflow-backend") || "http://127.0.0.1:8790";
+  var hashSession = new URLSearchParams(window.location.hash.slice(1)).get("session");
+  if (hashSession) {
+    sessionStorage.setItem("clipflow-session", hashSession);
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
   var sessionId = sessionStorage.getItem("clipflow-session") || "";
   var profile = null, pendingMode = null, durationSec = null;
   function $(id) { return document.getElementById(id); }
@@ -108,7 +113,15 @@
   }
 
   $("connect-btn").addEventListener("click", function () {
-    api("/api/auth-url").then(function (data) { window.location.href = data.url; }).catch(companionDown);
+    showStatus("Opening TikTok authorization…");
+    api("/api/auth-url", {timeoutMs: 4000}).then(function (data) {
+      window.location.href = data.url;
+    }).catch(function () {
+      // Chrome can block public-page fetch to loopback (Local Network
+      // Access) before it reaches the companion. A top-level navigation
+      // to the companion redirect endpoint still works.
+      window.location.href = "http://127.0.0.1:8790/api/auth-redirect";
+    });
   });
   $("video-file").addEventListener("change", function () {
     var file = this.files[0], preview = $("video-preview"); durationSec = null;

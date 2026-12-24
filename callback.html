@@ -13,11 +13,14 @@
 <h1 class="page">Returning from TikTok…</h1>
 <p class="lead">ClipFlow Publish is taking you back to your workspace to finish connecting your account.</p>
 <p><a class="btn" id="continue" href="app.html">Continue to ClipFlow Publish</a></p>
+<p class="small">If the companion is not running on this computer, start it and reload this page, or <a id="fallback" href="app.html">continue in the web workspace</a>.</p>
 </main>
 <script>
 (function () {
-  var target = "app.html" + window.location.search;
+  var backend = sessionStorage.getItem("clipflow-backend") || "http://127.0.0.1:8790";
+  var target = backend + "/callback" + window.location.search;
   document.getElementById("continue").href = target;
+  document.getElementById("fallback").href = "app.html" + window.location.search;
   setTimeout(function () { window.location.replace(target); }, 600);
 })();
 </script>
